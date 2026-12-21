@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17211e">
+  <title>Grid Ledger | Operations Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Grid Ledger home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>GRID<span class="brand-light">LEDGER</span></span>
+    </a>
+    <div class="topbar-right"><span class="environment"><span class="live-dot"></span> WORKSPACE</span><span class="version">BETA 0.1</span></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-rule"></span> OPERATIONAL REPORTS / DATA INTAKE</div>
+      <h1>From daily reports<br><span>to dependable records.</span></h1>
+      <p class="lede">Extract grid operations data from NEMSA PDF reports, update your master workbook, and audit missing dates in one place.</p>
+    </section>
+
+    <section class="workbench" aria-label="Report processing workspace">
+      <div class="section-heading">
+        <div><span class="step-index">01</span><h2>Update workbook</h2></div>
+        <span class="read-only-note"><span class="shield" aria-hidden="true">◇</span> Request-only processing</span>
+      </div>
+      <p class="section-copy">Choose the master Excel file and daily reports. The updated workbook downloads when processing finishes.</p>
+      <form id="process-form">
+        <div class="upload-grid">
+          <label class="dropzone workbook-zone" id="workbook-zone" for="workbook-input">
+            <input id="workbook-input" name="workbook" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+            <span class="drop-icon excel-icon" aria-hidden="true">X</span>
+            <span class="drop-label">MASTER WORKBOOK <b>REQUIRED</b></span>
+            <strong id="workbook-name">Drop .xlsx file here</strong>
+            <span class="drop-hint">or <u>browse files</u></span>
+            <span class="file-meta" id="workbook-meta">Generation Data · Transmission Data · Bilateral Feeders</span>
+          </label>
+          <label class="dropzone pdf-zone" id="pdf-zone" for="pdf-input">
+            <input id="pdf-input" name="pdfs" type="file" accept=".pdf,application/pdf" multiple required>
+            <span class="drop-icon pdf-icon" aria-hidden="true">PDF</span>
+            <span class="drop-label">DAILY REPORTS <b>MULTIPLE</b></span>
+            <strong id="pdf-name">Drop PDF reports here</strong>
+            <span class="drop-hint">or <u>browse files</u></span>
+            <span class="file-meta" id="pdf-meta">Single report or a batch of daily reports</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <div class="limits">Up to 250 MB per request <span>·</span> .xlsx and .pdf files</div>
+          <button class="primary-button" id="process-button" type="submit"><span>Process reports</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="run-state" id="process-state" aria-live="polite" hidden>
+        <div class="state-line"><span class="state-dot"></span><span id="process-message">Waiting to process</span><span id="process-count"></span></div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <div id="process-errors" class="error-list" hidden></div>
+      </div>
+    </section>
+
+    <section class="audit-section" aria-label="Missing date audit">
+      <div class="section-heading">
+        <div><span class="step-index">02</span><h2>Audit date coverage</h2></div>
+        <span class="audit-tag">READ ONLY</span>
+      </div>
+      <div class="audit-row">
+        <p>Find days without a Generation Data entry. Set a range to include days before the first or after the last recorded report.</p>
+        <div class="audit-controls">
+          <label>FROM <input id="start-date" type="date" aria-label="Audit start date"></label>
+          <label>TO <input id="end-date" type="date" aria-label="Audit end date"></label>
+          <button class="secondary-button" id="scan-button" type="button" disabled>Scan workbook <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="audit-result" id="audit-result" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="activity-section" aria-label="Processing activity">
+      <div class="section-heading activity-heading">
+        <div><span class="step-index">03</span><h2>Activity</h2></div>
+        <button class="text-button" id="clear-log" type="button">Clear log</button>
+      </div>
+      <div class="activity-log" id="activity-log" role="log" aria-live="polite"><p class="log-entry"><time>READY</time><span>Workspace initialized. Select files to begin.</span></p></div>
+    </section>
+
+    <aside class="privacy-note"><span aria-hidden="true">i</span><p>This beta has no sign-in or account storage. Uploaded files are handled only for the active request; do not use with confidential data until your organization approves the deployment and its data-handling terms.</p></aside>
+  </main>
+  <footer><span>GRIDLEDGER / REPORT INTAKE</span><span>BUILT FOR OPERATIONAL DATA TEAMS</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

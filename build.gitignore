@@ -1,0 +1,48 @@
+# Bundled Java runtimes / SDKs (prevents GitHub GH001 large-file rejections)
+jre/
+jdk/
+*.tar.gz
+*.zip
+*.7z
+
+# Compiled Java artifacts & build outputs
+*.class
+*.jar~
+*.war
+*.ear
+target/
+out/
+bin/
+build/
+
+# IDE & editor metadata
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Generated backups, logs & regulatory spreadsheets
+backups/
+logs/
+*.log
+*.xlsx
+*.xls
+*.csv
+
+# OS & temporary files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
+*.swp
+
+# Local environment / secrets
+.env
+.env.*

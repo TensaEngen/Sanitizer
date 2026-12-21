@@ -1,0 +1,48 @@
+Optimized tool selectionHere is a professional, detailed description formatted for an organization. You can copy this directly into an email, a Word document, or a project handover manual.
+
+***
+
+# NEMSA Grid Operational Report Extractor
+
+## 1. Executive Summary
+The **NEMSA Grid Operational Report Extractor** is a standalone, automated desktop application designed to streamline the processing of National Control Centre / NEMSA Daily Operational PDF Reports. 
+
+Historically, transferring daily grid metrics from multi-page PDFs into the master Excel database required tedious, error-prone manual data entry. This application completely automates that workflow. It securely parses single or batch monthly PDF reports, intelligently maps the data, and updates the historical master Excel database (`.xlsx`) in seconds while strictly preserving all existing formatting and spreadsheet formulas.
+
+## 2. Key Capabilities & Workflow
+*   **Batch & Automated Processing:** Users can drag-and-drop a single daily PDF report, or an entire folder containing a month's worth of reports, directly into the application.
+*   **Intelligent In-Place Updating:** The application reads the date of each report and scans the master Excel database. If the date already exists, it updates the specific row in-place without duplicating records. If the date is new, it seamlessly appends a new record to the bottom of the database.
+*   **Resilient PDF Parsing Engine:** The extractor dynamically scans document pages rather than relying on fixed page numbers. This ensures that even if a daily report has additional pages or annexures inserted, the required technical tables are successfully located and captured.
+*   **Background Execution:** Data extraction runs on a background processing thread, ensuring the user interface remains responsive. Users monitor progress via a real-time execution log and a visual progress bar.
+
+## 3. Data Metrics Extracted
+The application targets and updates three specific sheets within the master database:
+
+**A. Generation Data**
+*   *Energy Metrics:* Peak Generation (MW), Energy Generated & Sent Out (MWh/H).
+*   *Grid Disturbances:* Total Collapses and Partial Collapses.
+*   *Generation Constraints:* Detailed capture of un-utilized generation capability (MW) and affected station counts, categorized by:
+    *   Gas Constraints
+    *   Transmission Line Constraints
+    *   Disco Low Load Demands
+    *   Water Management Constraints
+
+**B. Transmission Data**
+*   *Frequency Metrics:* Highest and Lowest System Frequency for the day (Hz).
+*   *Voltage Metrics:* Highest and Lowest System Voltage for the day (kV).
+
+**C. Bilateral Feeders**
+*   *Feeder Tracking:* Automatically isolates and captures the Allocated Load (MW) and Hours in Service for 8 critical bilateral feeders (PTCEXPRESS, SANKYO, PULK IT, INDUSTRIAL, ALAUSA, CHIKI CHIKI, AGO II, ASWANI).
+*   *Outage Explanations:* Extracts and aggregates the daily outage remarks and constraint notes for the tracked feeders into the database logic.
+
+## 4. Database Safety & Integrity Features
+Because the master database is a critical organizational asset, the application is strictly designed with multiple fail-safes to prevent data corruption:
+
+*   **Zero-Touch Formatting & Formula Protection:** The software clones formatting metadata (decimal placements, borders, alignments) from historical rows and applies them to new entries. It actively detects Excel calculation formulas (such as *Average Sent Out MW* or *Total Un-utilised Capacity*) and strictly bypasses them to ensure spreadsheet logic is never overwritten by raw text.
+*   **Automatic Timestamped Backups:** Before any modifications are written to the master document, the software silently creates an exact safety copy in a local `backups/` directory (e.g., `EIMS_Database_backup_20261002_0915.xlsx`). In the event of a user error, the previous state can be restored instantly.
+*   **Calendar Gap Auditing:** When processing a batch folder (e.g., "January 2026"), the application audits the calendar sequence. It cross-references the earliest and latest processed dates and outputs a visual alert detailing any missing calendar days that failed to be supplied to the system.
+*   **Safe Cancellation:** Users can safely abort a running batch extraction by clicking the 'Cancel' button; the software will gracefully halt the operation without corrupting or modifying the target workbook.
+
+## 5. Deployment & Technical Requirements
+*   **Standalone Executable:** The software is compiled into a standalone Windows Executable (`.exe`). It is fully portable and requires no complex installation, setup, or technical configuration by the end-user.
+*   **Embedded Runtime:** The application contains a bundled Java Runtime Environment (JRE). It will run seamlessly on organizational workstations regardless of whether the host machine has Java pre-installed or updated.

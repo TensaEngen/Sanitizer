@@ -1,0 +1,12 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "java",
+    "PAYSTACK_SECRET_KEY": "sk_test_replace-me",
+    "PAYSTACK_CALLBACK_URL": "https://replace-with-public-host/api/payments/callback",
+    "LICENSE_MONTHLY_AMOUNT_MINOR": "100000",
+    "LICENSE_CURRENCY": "NGN",
+    "LICENSE_SIGNING_SECRET": "generate-a-long-random-secret-for-local-test-only"
+  }
+}
